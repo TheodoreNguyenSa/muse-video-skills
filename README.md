@@ -5,8 +5,8 @@ kèm chỉ đường dùng cái nào cho việc gì, và template ánh sáng c�
 
 ## Trạng thái hiện tại — 02/12/2026
 
-Repo này đang ở dạng **index + chỉ đường**: chưa chép file của các skill gốc vào đây.
-Trong này chỉ có:
+**Đã chép file vào (vendored).** File của 4 skill MIT đã nằm trong `skills/` (đúng commit đã chốt
+trong `SOURCES.md`, đã rà hết script trước khi chép — xem "An toàn" bên dưới). Trong repo này có:
 
 - `README.md` — file này: tổng quan + cách cài
 - `SOURCES.md` — bảng nguồn: từng repo, license, commit đã chốt (SHA), lấy phần nào, bỏ phần nào
@@ -54,11 +54,17 @@ Hai repo trong list gốc đã chết 404 nên không có trong bộ này:
 - **Quokka Giggles làm bằng Google Flow, không phải Muse Video.** Phần dùng chung được là kỷ luật
   viết prompt (đặc biệt là khối ánh sáng trong `quokka/lighting-template.md`), không phải cơ chế sinh.
 
-## An toàn
+## An toàn — đã rà script 02/12/2026 (trước khi chép)
 
-- Đừng chạy mù các script `.py` / `.sh` kèm trong các skill gốc — đọc trước xem nó làm gì.
-  `masonmosen` chỉ có một script nhỏ `bin/extract_frames.py` (gọi ffprobe/ffmpeg local, không mạng).
-  `dichenxiang` và `nanbada` có nhiều script hơn, chưa rà hết.
-- Nội dung tải về từ các repo ngoài từng bị gắn cờ kiểm tra rủi ro thực thi (execution-risk):
-  file của repo ngoài có thể chạy code khi được xử lý (vd: git hook, script). Vì vậy bản skeleton
-  này KHÔNG chép file của họ vào — việc chép vào hay giữ dạng index là quyết định của Toản (xem SOURCES.md).
+- 14 script đã rà: Luo 9 script Python, mason 1, sven 4 (3 Python + 1 shell test). Kết quả: đều an toàn
+  để chép vào — không có script nào gọi mạng, đọc credential, xóa file hay tự cài đặt gì.
+  Chi tiết: Luo chỉ dùng thư viện chuẩn (argparse/json/pathlib...) + đọc JSON/Markdown và ghi file output
+  do người dùng chỉ định; 2 script cần pyyaml nếu muốn chạy (build_index, validate_state). mason chỉ gọi
+  ffprobe/ffmpeg local. sven: concat + contact sheet chỉ gọi ffprobe/ffmpeg; identity_score.py tải weight
+  CLIP ~350MB về máy ở lần chạy đầu (có ghi rõ trong script) và cần torch + open_clip_torch + Pillow.
+- nanbada: thư mục video/ chép vào KHÔNG có script nào (toàn Markdown) — các script .py của repo đó
+  nằm ngoài video/ nên không chép theo.
+- Đã loại bỏ khi chép: thư mục .git của từng repo (kèm hook mẫu) và .github/workflows/quality-gate.yml
+  của Luo (workflow này sẽ chạy trên GitHub Actions nếu đẩy lên mà bật Actions).
+- Quy tắc vẫn giữ: đừng chạy script nào khi chưa đọc; identity_score.py chỉ chạy khi đã cài đủ
+  torch/open_clip và chấp nhận tải weight 350MB.
