@@ -31,7 +31,7 @@ Kiểm chứng ngày 02/12/2026 qua GitHub API. SHA là commit mới nhất lúc
   `model-adapters` (adapter Veo / Kling / Luma / Runway / Sora / Muse / Pika / Hailuo / Gemini),
   `muse-google-veo-web`, `story-and-shots`, `video-prompt-craft`, `video-qa`.
 - Vai trò: bộ skill trung lập nhiều nền tảng; có file riêng `references/lighting-and-color.md`
-  (đạo diễn hình ảnh) — khớp với template ánh sáng Quokka.
+  (đạo diễn hình ảnh) — tài liệu tham khảo về ánh sáng và màu sắc, dùng được khi viết khối ánh sáng đồng nhất.
 - Lấy: toàn bộ.
 
 ## 4. nanbada/muse-creative-skills — MIT, 1 sao, 0 fork

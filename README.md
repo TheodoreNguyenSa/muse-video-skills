@@ -1,7 +1,7 @@
 # muse-video-skills — repo tổng hợp skill làm video cho Muse
 
 Bộ sưu tập các skill làm video cho Muse (Muse Video), gom từ 5 repo công khai,
-kèm chỉ đường dùng cái nào cho việc gì, và template ánh sáng của Quokka Giggles.
+kèm chỉ đường dùng cái nào cho việc gì.
 
 ## Trạng thái hiện tại — 02/12/2026
 
@@ -12,8 +12,7 @@ trong `SOURCES.md`, đã rà hết script trước khi chép — xem "An toàn" 
 - `SOURCES.md` — bảng nguồn: từng repo, license, commit đã chốt (SHA), lấy phần nào, bỏ phần nào
 - `docs/ROUTING.md` — làm việc gì thì dùng skill nào
 - `skills/README.md` — bố cục thư mục `skills/` và lệnh cài từng skill
-- `quokka/lighting-template.md` — template giữ ánh sáng đồng nhất cho Quokka Giggles (do Bột tự viết)
-- `LICENSE` — MIT, chỉ áp cho các file do repo này tự viết (README, docs, template Quokka).
+- `LICENSE` — MIT, chỉ áp cho các file do repo này tự viết (README, docs).
   Mỗi skill gốc giữ license riêng của nó khi được chép vào.
 
 ## Cài đặt — chạy các lệnh này để kéo skill gốc về `skills/`
@@ -44,15 +43,13 @@ Hai repo trong list gốc đã chết 404 nên không có trong bộ này:
 
 ## Điều quan trọng cần biết trước khi dùng
 
-- **Muse Video ở Úc KHÔNG bị chặn.** Từng bị chặn 403 hồi tháng 10, nhưng Muse ra mắt ở Úc
-  17/11/2026 thì mở lại rồi; Bột đã tạo thử clip 10s bằng Muse Video ngày 27/11.
-  Cái chặn 403 trong README của masonmosen chỉ là vùng của tác giả.
+- **Muse Video có thể bị chặn theo vùng.** README gốc của masonmosen ghi tác giả bị chặn 403
+  `video_not_available` ở vùng của họ (tới 01/12/2026). Tính khả dụng khác nhau theo vùng —
+  kiểm tra ở vùng của bạn trước khi dựa vào vòng kín sinh video.
 - **Snapshot / nối đoạn không khóa được mặt.** Case Mahjong 30s của chính tác giả masonmosen:
   3 đoạn nối bằng snapshot vẫn ra 3 người khác nhau. Muốn giữ nhân vật thì mô tả phải dán
   nguyên văn từng chữ qua mọi đoạn + dùng Start Frame / ảnh tham chiếu, không trông chờ model tự giữ.
 - **Mỗi đoạn tối đa 10s.** Muốn dài hơn thì chia theo nhịp thoại rồi ghép bằng ffmpeg (xem skill masonmosen).
-- **Quokka Giggles làm bằng Google Flow, không phải Muse Video.** Phần dùng chung được là kỷ luật
-  viết prompt (đặc biệt là khối ánh sáng trong `quokka/lighting-template.md`), không phải cơ chế sinh.
 
 ## An toàn — đã rà script 02/12/2026 (trước khi chép)
 
